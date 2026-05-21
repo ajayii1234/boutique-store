@@ -1,5 +1,20 @@
 @extends('frontend.layout')
 
+@section('title',
+$category->name . ' | Boutique Store')
+
+@section('meta_description',
+'Shop ' . $category->name . ' collection online.')
+
+@section('meta_keywords',
+$category->name . ', boutique fashion')
+
+@section('og_title',
+$category->name . ' Collection')
+
+@section('og_description',
+'Browse our latest ' . $category->name . ' collection.')
+
 @section('content')
 
 <section class="py-16">
@@ -73,7 +88,7 @@
                     @if($product->images->first())
 
                         <img src="{{ asset('storage/' . $product->images->first()->image) }}"
-                             class="w-full h-80 object-cover">
+                             class="w-full h-80 object-cover" loading="lazy">
 
                     @endif
 

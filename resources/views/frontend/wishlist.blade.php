@@ -22,7 +22,7 @@
 
                             <img
                                 src="{{ asset('storage/'.$item['image']) }}"
-                                class="w-full h-72 object-cover">
+                                class="w-full h-72 object-cover" loading="lazy">
 
                         @endif
 

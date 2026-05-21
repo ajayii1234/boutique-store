@@ -43,7 +43,7 @@
                     @if($category->image)
 
                         <img src="{{ asset('storage/' . $category->image) }}"
-                             class="w-full h-64 object-cover">
+                             class="w-full h-64 object-cover" loading="lazy">
 
                     @endif
 
@@ -88,7 +88,7 @@
                     @if($product->images->first())
 
                         <img src="{{ asset('storage/' . $product->images->first()->image) }}"
-                             class="w-full h-80 object-cover">
+                             class="w-full h-80 object-cover" loading="lazy">
 
                     @endif
 
@@ -145,7 +145,7 @@
                     @if($product->images->first())
 
                         <img src="{{ asset('storage/' . $product->images->first()->image) }}"
-                             class="w-full h-80 object-cover">
+                             class="w-full h-80 object-cover" loading="lazy">
 
                     @endif
 

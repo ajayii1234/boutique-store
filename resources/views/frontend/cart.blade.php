@@ -56,7 +56,7 @@
                                     @if($item['image'])
 
                                         <img src="{{ asset('storage/' . $item['image']) }}"
-                                             class="w-20 h-20 object-cover rounded">
+                                             class="w-20 h-20 object-cover rounded" loading="lazy">
 
                                     @endif
 

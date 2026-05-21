@@ -7,11 +7,49 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Boutique Store</title>
+          <title>
+    @yield('title', 'Boutique Store')
+</title>
 
-    <!-- SEO -->
-    <meta name="description"
-          content="Elegant boutique fashion store">
+<meta name="description"
+      content="@yield('meta_description', 'Premium boutique fashion store in Nigeria')">
+
+<meta name="keywords"
+      content="@yield('meta_keywords', 'fashion, boutique, dresses, shoes, bags')">
+
+<meta name="author"
+      content="Boutique Store">
+
+<link rel="canonical"
+      href="{{ url()->current() }}">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+
+<meta property="og:title"
+      content="@yield('og_title', 'Boutique Store')">
+
+<meta property="og:description"
+      content="@yield('og_description', 'Premium boutique fashion store')">
+
+<meta property="og:url"
+      content="{{ url()->current() }}">
+
+<meta property="og:image"
+      content="@yield('og_image', asset('images/logo.png'))">
+
+<!-- Twitter -->
+<meta name="twitter:card"
+      content="summary_large_image">
+
+<meta name="twitter:title"
+      content="@yield('og_title', 'Boutique Store')">
+
+<meta name="twitter:description"
+      content="@yield('og_description', 'Premium boutique fashion store')">
+
+<meta name="twitter:image"
+      content="@yield('og_image', asset('images/logo.png'))">
 
     <!-- Fonts -->
     <link rel="preconnect"
@@ -33,6 +71,19 @@
         }
 
     </style>
+
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+    "@context":"https://schema.org",
+    "@type":"Store",
+    "name":"Boutique Store",
+    "url":"{{ url('/') }}"
+}
+</script>
+
+</head>
 
 </head>
 

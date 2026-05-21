@@ -1,4 +1,27 @@
+@php
+use Illuminate\Support\Str;
+@endphp
+
 @extends('frontend.layout')
+
+@section('title', $product->name . ' | Boutique Store')
+
+@section('meta_description',
+Str::limit(strip_tags($product->description), 160))
+
+@section('meta_keywords',
+$product->name . ', boutique fashion, online shopping')
+
+@section('og_title',
+$product->name)
+
+@section('og_description',
+Str::limit(strip_tags($product->description), 160))
+
+@section('og_image',
+$product->images->first()
+? asset('storage/' . $product->images->first()->image)
+: asset('images/logo.png'))
 
 @section('content')
 
@@ -14,7 +37,7 @@
                 @if($product->images->first())
 
                     <img src="{{ asset('storage/' . $product->images->first()->image) }}"
-                         class="w-full rounded-lg mb-4">
+                         class="w-full rounded-lg mb-4" loading="lazy">
 
                 @endif
 
@@ -23,7 +46,7 @@
                     @foreach($product->images as $image)
 
                         <img src="{{ asset('storage/' . $image->image) }}"
-                             class="w-full h-24 object-cover rounded">
+                             class="w-full h-24 object-cover rounded" loading="lazy">
 
                     @endforeach
 
@@ -116,7 +139,7 @@
                     @if($related->images->first())
 
                         <img src="{{ asset('storage/' . $related->images->first()->image) }}"
-                             class="w-full h-72 object-cover">
+                             class="w-full h-72 object-cover" loading="lazy">
 
                     @endif
 
